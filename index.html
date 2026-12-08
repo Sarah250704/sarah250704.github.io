@@ -272,6 +272,14 @@ section { padding-block: clamp(44px, 7vw, 80px); border-top: 1px solid var(--rul
 .panel figcaption { font-size: .84rem; color: var(--muted); margin-top: 10px; line-height: 1.45; }
 .disclaimer { display: inline-block; font: 700 .66rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--muted); border-radius: 4px; padding: 4px 6px; margin-bottom: 10px; }
 .fine { font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.meth { margin: 0; display: grid; gap: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.meth > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 14px; padding: 10px 14px; }
+.meth > div + div { border-top: 1px solid var(--rule); }
+@media (min-width: 560px) { .meth > div { grid-template-columns: 110px minmax(0, 1fr); } }
+.meth dt { font: 700 .72rem/1.4 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--c); padding-top: 2px; }
+.meth dd { margin: 0; font-size: .88rem; line-height: 1.45; min-width: 0; }
+.limits { background: var(--paper); border: 1px dashed var(--muted); border-radius: 12px; padding: 12px 14px; }
+.limits ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .86rem; line-height: 1.45; }
 .btn-c { appearance: none; cursor: pointer; border: 0; background: var(--c); color: #fff; border-radius: 999px; padding: 10px 18px; font: 700 .9rem/1 var(--f-body); }
 .btn-c:disabled { opacity: .5; cursor: default; }
 .btn-o { appearance: none; cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 6px 10px; font: 500 .8rem/1.2 var(--f-body); }
@@ -467,7 +475,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       <div class="proofs">
         <a href="#l-kpi"><b>≈ 10</b><span>parcours clients digitaux suivis, dont un de bout en bout</span><small>Alternance · Crédit Agricole Assurances</small></a>
         <a href="#l-orb"><b>51</b><span>routes aériennes analysées en temps réel</span><small>Pipeline big data ORBIS</small></a>
-        <a href="#l-ia"><b>99,9 %</b><span>de détection correcte des textes écrits par IA</span><small>Projet NLP · démo à tester</small></a>
+        <a href="#l-ia"><b>1 / 1 200</b><span>erreur sur le jeu de test (F1 = 99,9 %)</span><small>Projet NLP · méthode et démo à tester</small></a>
       </div>
       <div class="flowfig" role="img" aria-label="Schéma du flux de données : des métiers aux spécifications, puis Kafka, Denodo et Power BI"><svg id="flowsvg"></svg></div>
     </div>
@@ -621,6 +629,24 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     }
     box.addEventListener('click', function (e) { var b = e.target.closest('.fstep'); if (b) show(+b.dataset.i); });
     show(3);
+  }
+
+  // ---- IA : méthodologie vérifiable (chiffres issus de outputs/04_classification_results.csv) ----
+  function iaMethodHTML() {
+    var rows = [
+      ['Corpus', '6 000 essais en anglais, 3 000 humains et 3 000 générés par IA (dataset public dmitva/human_ai_generated_text)'],
+      ['Découpage', '80 % entraînement / 20 % test, stratifié : 4 800 / 1 200 textes, graine fixe (42)'],
+      ['Anti-fuite', 'Le vocabulaire TF-IDF est appris sur l\u2019entraînement uniquement, puis appliqué au test'],
+      ['Validation', 'Réglage par GridSearchCV en validation croisée 5 plis sur l\u2019entraînement : F1 = 99,85 %'],
+      ['Test', 'Accuracy 99,92 % · précision 99,83 % · rappel 100 % · F1 99,92 %, soit 1 erreur sur 1 200 (un texte humain classé IA)'],
+      ['Robustesse', 'Textes coupés à 100 mots pour neutraliser l\u2019écart de longueur : F1 = 99,17 %']
+    ];
+    return '<div class="stack"><dl class="meth">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="limits"><p class="kpis-h">Limites identifiées</p><ul>' +
+      '<li>Un seul corpus : les textes humains et IA traitent des mêmes sujets, ce qui rend la tâche plus simple qu\u2019en conditions réelles (autres modèles d\u2019IA, autres styles).</li>' +
+      '<li>95 doublons (1,6 %) n\u2019ont pas été retirés avant le découpage : quelques textes peuvent être à la fois en entraînement et en test.</li>' +
+      '<li>Prochaine étape : retirer les doublons, puis tester sur un second corpus (DAIGT Kaggle, plusieurs générateurs).</li>' +
+      '</ul></div></div>';
   }
 
   // ---- IA : TF-IDF + SVM dans le navigateur ----
@@ -861,6 +887,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       link: { href: 'https://github.com/Sarah250704/PROJET_IA_Sarah', label: 'Voir le code sur GitHub' },
       tabs: [
         { l: 'Démo en direct', live: true, html: iaHTML, init: iaInit },
+        { l: 'Méthode & limites', html: iaMethodHTML },
         { l: '35 combinaisons', html: function () { return fig('assets/ia-comparatif.jpg', 'F1 de chaque combinaison représentation × modèle. TF-IDF + SVM linéaire arrive en tête (0,999).'); } },
         { l: 'Biais de longueur', html: function () { return fig('assets/ia-longueur.jpg', 'Même en coupant tous les textes à 100 mots, TF-IDF + SVM garde un F1 de 0,99 : le modèle ne repose pas sur la longueur.'); } }
       ] },
