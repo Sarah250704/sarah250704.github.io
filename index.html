@@ -452,7 +452,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
 
 
 <nav class="top-nav" aria-label="Sections">
-  <div class="wrap"><b>Sarah Kheroua</b><span class="links" style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#plan">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#terminus">Contact</a></span></div>
+  <div class="wrap"><b>Sarah Kheroua</b><span class="links" style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="#plan">Projets</a><a href="#competences">Compétences</a><a href="#parcours">Parcours</a><a href="#terminus">Contact</a><a href="https://www.linkedin.com/in/sarahkheroua/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </nav>
 
 <main>
@@ -469,13 +469,14 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <div class="pills">
             <button type="button" class="board-btn" id="board-hero" data-board><svg viewBox="0 0 70 30" aria-hidden="true"><rect x="2" y="3" width="66" height="22" rx="8" fill="#fff"/><rect x="8" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="29" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="50" y="8" width="12" height="8" rx="2" fill="#B8355A"/><circle cx="16" cy="27" r="3" fill="#fff"/><circle cx="54" cy="27" r="3" fill="#fff"/></svg>Monter dans le train</button>
             <a class="pill ghost" href="assets/CV_Sarah_Kheroua.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
+            <a class="pill ghost" href="https://www.linkedin.com/in/sarahkheroua/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
       </div>
       <div class="proofs">
         <a href="#l-kpi"><b>≈ 10</b><span>parcours clients digitaux suivis, dont un de bout en bout</span><small>Alternance · Crédit Agricole Assurances</small></a>
         <a href="#l-orb"><b>51</b><span>routes aériennes analysées en temps réel</span><small>Pipeline big data ORBIS</small></a>
-        <a href="#l-ia"><b>1 / 1 200</b><span>erreur sur le jeu de test (F1 = 99,9 %)</span><small>Projet NLP · méthode et démo à tester</small></a>
+        <a href="#plan"><b>5</b><span>démos interactives à tester sur ce site</span><small>Parcours client, IA, simulateur ORBIS…</small></a>
       </div>
       <div class="flowfig" role="img" aria-label="Schéma du flux de données : des métiers aux spécifications, puis Kafka, Denodo et Power BI"><svg id="flowsvg"></svg></div>
     </div>
@@ -558,7 +559,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <output id="email">sarah.kheroua2@gmail.com</output>
           <button class="btn" type="button" id="copy">Copier l'adresse</button>
         </div>
-        <p class="contact-links"><a href="assets/CV_Sarah_Kheroua.pdf" target="_blank" rel="noopener">Télécharger mon CV (PDF) ↗</a><a href="https://github.com/Sarah250704/PROJET_IA_Sarah" target="_blank" rel="noopener">Code du projet IA sur GitHub ↗</a></p>
+        <p class="contact-links"><a href="https://www.linkedin.com/in/sarahkheroua/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="assets/CV_Sarah_Kheroua.pdf" target="_blank" rel="noopener">Télécharger mon CV (PDF) ↗</a><a href="https://github.com/Sarah250704/PROJET_IA_Sarah" target="_blank" rel="noopener">Code du projet IA sur GitHub ↗</a></p>
       </div>
     </div>
   </section>
@@ -875,14 +876,14 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
         { l: 'Trajet de la donnée', html: function () { return flow([['Métiers & Analytics', 'Ateliers : quels événements, quels KPI ?'], ['Spécifications', 'Schémas AVRO, mappings, libellés métier'], ['Kafka', 'Les événements circulent, contrôlés dans AKHQ', 1], ['PostgreSQL + Oracle', 'Données digitales et données de gestion'], ['Denodo', 'Vues qui croisent les deux sources', 1], ['Power BI', 'Tableaux de bord pour les équipes']], 'Schéma simplifié. Les données et tableaux de bord internes restent confidentiels.'); } }
       ] },
 
-    { id: 'ia', code: 'IA', name: 'Détection de textes IA', meta: 'Machine learning · Python', res: '99,92 %', open: true, flag: 'Démo',
+    { id: 'ia', code: 'IA', name: 'Détection de textes IA', meta: 'Machine learning · Python', res: '35 approches', open: true, flag: 'Démo',
       q: 'Peut-on reconnaître automatiquement un texte écrit par une IA ?',
       s: {
         2: '35 combinaisons comparées : 7 façons de représenter un texte (TF-IDF, Word2Vec, BERT…) × 5 modèles, réglages optimisés par validation croisée.',
         3: "Les textes humains étaient deux fois plus longs. J'ai retesté à longueur égale pour vérifier que le modèle ne « trichait » pas : il tient à 99,17 %.",
         4: 'Une application qui classe un texte et montre les mots qui ont fait pencher la décision. Essayez-la à droite.'
       },
-      end: 'TF-IDF + SVM linéaire, F1 = 99,92 % sur 1 200 textes de test. Les textes viennent d\u2019un même corpus d\u2019essais : un cadre plus simple que la détection en conditions réelles, d\u2019où le test de robustesse sur la longueur.',
+      end: 'TF-IDF + SVM linéaire retenu : le plus fiable et le plus simple des 35 modèles testés (métriques détaillées dans l\u2019onglet Méthode & limites). Les textes viennent d\u2019un même corpus d\u2019essais : un cadre plus simple que la détection en conditions réelles, d\u2019où le test de robustesse sur la longueur.',
       tags: ['Python', 'scikit-learn', 'Gensim', 'SBERT', 'Streamlit'],
       link: { href: 'https://github.com/Sarah250704/PROJET_IA_Sarah', label: 'Voir le code sur GitHub' },
       tabs: [
