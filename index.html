@@ -64,7 +64,7 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 700; letter-
 .top-nav b { font-family: var(--f-display); font-size: 15px; margin-right: auto; }
 .top-nav a { text-decoration: none; font-weight: 500; font-size: 15px; }
 .top-nav a:hover { color: var(--l-ia); }
-@media (max-width: 640px) { .top-nav .links { display: none !important; } }
+@media (max-width: 640px) { .top-nav .wrap { gap: 4px 14px; } .top-nav b { width: 100%; } .top-nav a { font-size: 14px; } }
 .rose { background: var(--rose); color: var(--rose-ink); }
 .rose .wrap { padding-block: clamp(32px, 5vw, 64px) 0; }
 .rose-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px 48px; align-items: end; }
@@ -77,10 +77,19 @@ h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 700; letter-
 .pill { background: var(--rose-ink); color: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: .95rem; text-decoration: none; white-space: nowrap; }
 .pill.ghost { background: transparent; box-shadow: inset 0 0 0 2px var(--rose-ink); color: var(--rose-ink); }
 .pill:hover { background: #B8355A; color: #fff; box-shadow: none; }
-.flowfig { position: relative; height: clamp(300px, 34vw, 400px); margin-top: 30px; }
+.flowfig { position: relative; height: clamp(220px, 22vw, 270px); margin-top: 8px; }
+.proofs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 30px; }
+@media (min-width: 760px) { .proofs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.proofs a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center; text-decoration: none; background: #fff; border: 1px solid #EBC9D1; border-radius: 16px; padding: 14px 18px; color: var(--rose-ink); transition: transform .2s, border-color .2s; }
+.proofs a:hover { transform: translateY(-2px); border-color: #B8355A; }
+.proofs b { grid-row: span 2; font-family: var(--f-display); font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1; color: #B8355A; }
+.proofs span { font-weight: 700; font-size: .95rem; line-height: 1.3; }
+.proofs small { color: #6B3446; font-size: .8rem; }
+.cols em { font-style: normal; } .cols .sm { display: none; }
+@media (max-width: 560px) { .cols .lg { display: none; } .cols .sm { display: inline; } .cols .grid5 span { letter-spacing: .02em; } }
 .flowfig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .flowfig text { font-family: var(--f-body); font-weight: 700; }
-@media (max-width: 760px) { .flowfig { height: 560px; } }
+@media (max-width: 760px) { .flowfig { display: none; } .rose .wrap { padding-bottom: 28px; } }
 .statusbar { background: var(--sign); color: #fff; }
 .statusbar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 32px; padding-block: 16px; font-weight: 500; font-size: .92rem; }
 @media (min-width: 900px) { .statusbar .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } .statusbar .wrap span:nth-child(2) { text-align: center; } .statusbar .wrap span:last-child { text-align: right; } }
@@ -454,6 +463,11 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           </div>
         </div>
       </div>
+      <div class="proofs">
+        <a href="#l-kpi"><b>5</b><span>parcours clients suivis jusqu'en production</span><small>Alternance · Crédit Agricole Assurances</small></a>
+        <a href="#l-orb"><b>51</b><span>routes aériennes analysées en temps réel</span><small>Pipeline big data ORBIS</small></a>
+        <a href="#l-ia"><b>99,9 %</b><span>de détection correcte des textes écrits par IA</span><small>Projet NLP · démo à tester</small></a>
+      </div>
       <div class="flowfig" role="img" aria-label="Schéma du flux de données : des métiers aux spécifications, puis Kafka, Denodo et Power BI"><svg id="flowsvg"></svg></div>
     </div>
   </header>
@@ -483,7 +497,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
         <div class="cols" aria-hidden="true">
           <span class="lbl eyebrow">Ligne</span>
           <div class="grid5">
-            <span><b>1</b>Comprendre</span><span><b>2</b>Concevoir</span><span><b>3</b>Tester</span><span><b>4</b>Restituer</span><span><b>●</b>Résultat</span>
+            <span><b>1</b><em class="lg">Comprendre</em><em class="sm">Compr.</em></span><span><b>2</b><em class="lg">Concevoir</em><em class="sm">Conc.</em></span><span><b>3</b><em class="lg">Tester</em><em class="sm">Test</em></span><span><b>4</b><em class="lg">Restituer</em><em class="sm">Rest.</em></span><span><b>●</b><em class="lg">Résultat</em><em class="sm">Rés.</em></span>
           </div>
         </div>
       </div>
@@ -535,7 +549,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <output id="email">sarah.kheroua2@gmail.com</output>
           <button class="btn" type="button" id="copy">Copier l'adresse</button>
         </div>
-        <p><a href="https://github.com/Sarah250704" target="_blank" rel="noopener">GitHub ↗</a></p>
+        <p><a href="https://github.com/Sarah250704/PROJET_IA_Sarah" target="_blank" rel="noopener">Code du projet IA sur GitHub ↗</a></p>
       </div>
     </div>
   </section>
@@ -577,7 +591,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
 
   /* =================== DÉMOS =================== */
 
-  // ---- KPI Digit : du KPI à la spec et à la recette (exemple fictif) ----
+  // ---- Parcours clients : du KPI à la spec et à la recette (exemple fictif) ----
   var FUNNEL = [
     { n: 'Devis', v: 1000, ev: 'devis_demarre', test: 'Le client ouvre le simulateur de devis → un événement « devis_demarre » arrive dans le topic, avec le bon identifiant de parcours.' },
     { n: 'Informations', v: 740, ev: 'infos_saisies', test: 'Le client valide le formulaire d’identité → l’événement contient l’étape et l’horodatage en UTC, aucun champ personnel en clair.' },
@@ -819,7 +833,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
 
   /* =================== LIGNES =================== */
   var LINES = [
-    { id: 'kpi', code: 'KPI', name: 'KPI Digit', meta: 'Alternance · Crédit Agricole Assurances', res: '5 parcours', open: true, flag: 'Démo',
+    { id: 'kpi', code: 'KPI', name: 'Parcours clients digitaux', meta: 'Alternance · Crédit Agricole Assurances', res: '5 parcours', open: true, flag: 'Démo',
       q: 'À quel moment les clients abandonnent-ils un parcours en ligne ?',
       s: {
         1: 'Ateliers avec les métiers et les référents Analytics pour définir les événements et les indicateurs à suivre.',
@@ -827,7 +841,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
         3: 'Cahiers de recette scénario par scénario en intégration, contrôle des messages dans AKHQ, préparation des mises en production.',
         4: 'Vues Denodo qui croisent les données digitales (PostgreSQL) et de gestion (Oracle) pour les tableaux de bord Power BI.'
       },
-      end: "Le parcours d'adhésion en ligne suivi de bout en bout, plus 4 autres parcours (ATM, GOBS, E-ADE, Multi-risque Pro). Roadmap 2026 construite avec le PO, glossaire et schéma de flux pour l'équipe.",
+      end: "Le parcours d'adhésion en ligne suivi de bout en bout, plus 4 autres parcours clients en ligne. Roadmap 2026 construite avec le PO, glossaire et schéma de flux pour l'équipe.",
       tags: ['Scrum', 'Kafka', 'PostgreSQL', 'Oracle', 'Denodo', 'Power BI', 'Jira'],
       tabs: [
         { l: 'Du KPI à la recette', live: true, html: kpiHTML, init: kpiInit },
@@ -841,7 +855,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
         3: "Les textes humains étaient deux fois plus longs. J'ai retesté à longueur égale pour vérifier que le modèle ne « trichait » pas : il tient à 99,17 %.",
         4: 'Une application qui classe un texte et montre les mots qui ont fait pencher la décision. Essayez-la à droite.'
       },
-      end: 'TF-IDF + SVM linéaire, F1 = 99,92 % sur 1 200 textes de test.',
+      end: 'TF-IDF + SVM linéaire, F1 = 99,92 % sur 1 200 textes de test. Les textes viennent d\u2019un même corpus d\u2019essais : un cadre plus simple que la détection en conditions réelles, d\u2019où le test de robustesse sur la longueur.',
       tags: ['Python', 'scikit-learn', 'Gensim', 'SBERT', 'Streamlit'],
       link: { href: 'https://github.com/Sarah250704/PROJET_IA_Sarah', label: 'Voir le code sur GitHub' },
       tabs: [
@@ -961,7 +975,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       { n: 'Python', d: 'Pandas, PySpark, scikit-learn', l: ['ia', 'orb', 'mng'] }
     ] },
     { t: 'IA, dev & business', items: [
-      { n: 'IA & machine learning', d: 'Modèles, NLP, agents IA', l: ['ia', 'aud', 'ori'] },
+      { n: 'IA & machine learning', d: 'Modèles, NLP, agents IA', l: ['ia', 'aud'] },
       { n: 'Développement', d: 'Java, JavaScript, HTML / CSS, PHP', l: ['edt', 'srv', 'mng', 'aud'] },
       { n: 'Électronique & IoT', d: 'Tiva C, capteurs, moteur, langage C', l: ['mng'] },
       { n: 'Business plan', d: 'Marché, SWOT, prévisionnel', l: ['ori'] }
