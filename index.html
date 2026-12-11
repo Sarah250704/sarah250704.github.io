@@ -255,6 +255,15 @@ section { padding-block: clamp(44px, 7vw, 80px); border-top: 1px solid var(--rul
 .link { font-weight: 600; font-size: .92rem; text-decoration: none; border-bottom: 2px solid var(--c); padding-bottom: 1px; }
 .link:hover { color: var(--c); }
 .note { font-size: .82rem; color: var(--muted); }
+.resline { background: var(--bg); border: 1px solid var(--rule); border-left: 4px solid var(--c); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+.resline b { display: block; font: 700 .7rem/1.4 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.more-d { margin-top: 14px; }
+.more-d > summary { cursor: pointer; font-weight: 700; font-size: .9rem; color: var(--ink); padding: 8px 0; list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.more-d > summary::-webkit-details-marker { display: none; }
+.more-d > summary::before { content: '+'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-size: .9rem; line-height: 1; }
+.more-d[open] > summary::before { content: '−'; }
+.more-d .route { margin-top: 10px; }
+.sep { margin: 18px 8px 0; padding-top: 14px; border-top: 2px solid var(--ink); font: 700 .74rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
 /* Panneau média */
 .panel { background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; min-width: 0; }
@@ -420,7 +429,8 @@ pre.code { margin: 0; font: .74rem/1.55 var(--f-mono); background: var(--paper);
 .journey b { display: block; font-family: var(--f-display); font-stretch: 85%; font-weight: 700; font-size: 1.12rem; line-height: 1.2; }
 .journey small { color: var(--muted); font-size: .86rem; line-height: 1.4; display: block; margin-top: 2px; }
 .journey li.go::before { background: var(--yellow); border-color: var(--ink); animation: blink 1.8s infinite; }
-.journey li.go b { color: #B8355A; }
+.journey li.go b { display: block; color: #B8355A; }
+.journey li.go .y { display: block; }
 @media (min-width: 900px) {
   .journey { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .journey::before { left: 12px; right: 12px; top: 9px; bottom: auto; width: auto; height: 6px; }
@@ -465,7 +475,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <div class="role">Business Analyst Data</div>
         </div>
         <div>
-          <p class="pitch">Étudiante ingénieure à l'ISEP et Business Analyst en alternance chez Crédit Agricole Assurances. Je fais le lien entre les besoins des métiers et les équipes techniques, du recueil du besoin jusqu'au tableau de bord.</p>
+          <p class="pitch">Business Analyst en alternance chez Crédit Agricole Assurances et élève ingénieure à l'ISEP. Je traduis les besoins métier en solutions data.</p>
           <div class="pills">
             <button type="button" class="board-btn" id="board-hero" data-board><svg viewBox="0 0 70 30" aria-hidden="true"><rect x="2" y="3" width="66" height="22" rx="8" fill="#fff"/><rect x="8" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="29" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="50" y="8" width="12" height="8" rx="2" fill="#B8355A"/><circle cx="16" cy="27" r="3" fill="#fff"/><circle cx="54" cy="27" r="3" fill="#fff"/></svg>Monter dans le train</button>
             <a class="pill ghost" href="assets/CV_Sarah_Kheroua.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
@@ -494,8 +504,8 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">Plan du réseau · 8 projets</div>
-        <h2 id="h-plan">Une même méthode, huit terrains différents</h2>
-        <p>Chaque projet est une ligne de métro, et chaque arrêt une étape de ma méthode : <b>comprendre</b> le besoin, <b>concevoir</b> la solution, <b>tester</b> qu'elle tient, <b>restituer</b> le résultat. Ouvrez une ligne : à gauche ce que j'ai fait à chaque arrêt, à droite de quoi le voir ou l'essayer.</p>
+        <h2 id="h-plan">Mes projets</h2>
+        <p>Chaque projet est une ligne, chaque arrêt une étape de ma méthode. Ouvrez une ligne pour voir le résultat et tester la démo.</p>
         <div class="plan-actions"><div class="badges" id="hero-badges" aria-label="Lignes du réseau"></div>
         <div><button type="button" class="board-btn" id="board-plan" data-board><svg viewBox="0 0 70 30" aria-hidden="true"><rect x="2" y="3" width="66" height="22" rx="8" fill="#fff"/><rect x="8" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="29" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="50" y="8" width="12" height="8" rx="2" fill="#B8355A"/><circle cx="16" cy="27" r="3" fill="#fff"/><circle cx="54" cy="27" r="3" fill="#fff"/></svg>Visite guidée en train · 1 min</button></div></div>
       </div>
@@ -520,7 +530,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       <div class="head">
         <div class="eyebrow">Les correspondances · compétences</div>
         <h2 id="h-skills">Là où les lignes se croisent</h2>
-        <p>Chaque compétence est une station, et les pastilles montrent les projets qui la prouvent. Cliquez sur une compétence pour allumer ces lignes sur le plan.</p>
+        <p>Les pastilles indiquent les projets où j'ai utilisé chaque compétence.</p>
       </div>
       <div class="hubs" id="hubs"></div>
     </div>
@@ -611,7 +621,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
   ];
   function kpiHTML() {
     return '<div class="stack"><span class="disclaimer">Exemple fictif · aucune donnée réelle</span>' +
-      '<p class="fine">Cliquez sur une étape du parcours : vous voyez l’indicateur côté métier, l’événement que je spécifie pour les Data Engineers et le cas de recette qui le vérifie.</p>' +
+      '<p class="fine">Cliquez sur une étape : indicateur, spécification et recette.</p>' +
       '<div class="funnel" id="kpi-funnel">' + FUNNEL.map(function (s, i) {
         return '<button type="button" class="fstep" id="fs-' + i + '" data-i="' + i + '" aria-pressed="' + (i === 3) + '"><span>' + s.n + '</span><span class="fb"><i style="width:' + (s.v / 10) + '%"></i></span><span class="fv">' + fr(s.v) + '</span></button>';
       }).join('') + '</div>' +
@@ -889,8 +899,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       tabs: [
         { l: 'Démo en direct', live: true, html: iaHTML, init: iaInit },
         { l: 'Méthode & limites', html: iaMethodHTML },
-        { l: '35 combinaisons', html: function () { return fig('assets/ia-comparatif.jpg', 'F1 de chaque combinaison représentation × modèle. TF-IDF + SVM linéaire arrive en tête (0,999).'); } },
-        { l: 'Biais de longueur', html: function () { return fig('assets/ia-longueur.jpg', 'Même en coupant tous les textes à 100 mots, TF-IDF + SVM garde un F1 de 0,99 : le modèle ne repose pas sur la longueur.'); } }
+        { l: '35 combinaisons', html: function () { return fig('assets/ia-comparatif.jpg', 'F1 de chaque combinaison représentation × modèle. TF-IDF + SVM linéaire arrive en tête (0,999).'); } }
       ] },
 
     { id: 'orb', code: 'ORB', name: 'ORBIS', meta: 'Big data · ISEP · en binôme', res: '51 routes', flag: 'Simulateur',
@@ -906,9 +915,6 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       tabs: [
         { l: 'Simulateur', live: true, html: orbisHTML, init: orbisInit },
         { l: 'Dashboard ORBIS', html: function () { return fig('assets/orbis-dashboard.jpg', 'Dashboard ORBIS : vols en temps réel sur le globe et rentabilité du réseau au prix du jour.'); } },
-        { l: 'Vol sélectionné', html: function () { return fig('assets/orbis-vol.jpg', 'Détail d’un vol : route, distance, coût carburant et marge nette estimée.'); } },
-        { l: 'Kibana', html: function () { return fig('assets/orbis-kibana.jpg', 'Kibana : prix du kérosène, avions en vol, routes suivies et classement des marges.'); } },
-        { l: 'Airflow', html: function () { return fig('assets/orbis-airflow.jpg', 'Le DAG Airflow : 6 tâches exécutées toutes les 5 minutes, historique des runs.'); } },
         { l: 'Architecture', html: function () { return fig('assets/orbis-architecture.jpg', 'Architecture du pipeline : sources, couches raw / formatted / usage, indexation.'); } }
       ] },
 
@@ -937,10 +943,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       tabs: [
         { l: 'Appli · Accueil', html: function () { return fig('assets/orientia-app-accueil.jpg', "L'application lancée à partir de son code, avec un compte de démonstration : page d'accueil."); } },
         { l: 'Appli · Pistes', html: function () { return fig('assets/orientia-app-pistes.jpg', 'Les pistes de métiers proposées à partir du profil.'); } },
-        { l: 'Appli · Mentors', html: function () { return fig('assets/orientia-app-echanger.jpg', 'Échanger avec des étudiants et des professionnels (offre Premium).'); } },
-        { l: 'Maquette · Questionnaire', html: function () { return fig('assets/orientia-passions.jpg', 'Maquette : une des 6 étapes du profil, ce qui passionne le lycéen.'); } },
-        { l: 'Maquette · Profil', html: function () { return fig('assets/orientia-profil.jpg', 'Maquette : le profil prend forme.'); } },
-        { l: 'Maquette · Écoles', html: function () { return fig('assets/orientia-ecoles.jpg', 'Maquette : carte des établissements qui mènent à ces métiers.'); } }
+        { l: 'Maquette', html: function () { return fig('assets/orientia-passions.jpg', 'Maquette : une des 6 étapes du profil, ce qui passionne le lycéen.'); } }
       ] },
 
     { id: 'mng', code: 'MNG', name: 'ManegePark', meta: 'IoT · ISEP · en équipe · 2025', res: 'Manège piloté', flag: 'Captures',
@@ -1013,6 +1016,8 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
   var HUBS = [];
   CATS.forEach(function (c) { c.items.forEach(function (h) { HUBS.push(h); }); });
 
+  var ORDER = ['kpi', 'orb', 'ori', 'edt', 'ia', 'aud', 'mng', 'srv'];
+  LINES.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
   var byId = {}; LINES.forEach(function (l) { byId[l.id] = l; });
   function badge(l) { return '<span class="bdg' + (l.id === 'srv' ? ' dark-text' : '') + '" style="--c: var(--l-' + l.id + ')">' + l.code + '</span>'; }
   document.getElementById('hero-badges').innerHTML = LINES.map(function (l) { return '<a href="#l-' + l.id + '" title="' + esc(l.name) + '">' + badge(l) + '</a>'; }).join('');
@@ -1030,9 +1035,8 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       else if (k > first) dot = '<i class="dot pass"></i>';
       cells += '<span class="cell">' + dot + '</span>';
     }
-    var route = served.map(function (k) { return '<li><b>' + k + ' · ' + STOPS[k - 1] + '</b><p>' + esc(l.s[k]) + '</p></li>'; }).join('') + '<li class="t"><b>Résultat</b><p>' + esc(l.end) + '</p></li>';
+    var route = served.map(function (k) { return '<li><b>' + k + ' · ' + STOPS[k - 1] + '</b><p>' + esc(l.s[k]) + '</p></li>'; }).join('');
     var extra = '<div class="extra">' + l.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('')
-      + (l.link ? ' <a class="link" href="' + l.link.href + '" target="_blank" rel="noopener">' + esc(l.link.label) + ' ↗</a>' : '')
       + (l.note ? ' <span class="note">' + esc(l.note) + '</span>' : '') + '</div>';
     var tabsBar = l.tabs.length > 1 ? '<div class="tabs" role="tablist">' + l.tabs.map(function (t, i) {
       return '<button type="button" role="tab" id="tab-' + l.id + '-' + i + '" aria-selected="' + (i === 0) + '" data-i="' + i + '">' + (t.live ? '<span class="live"></span>' : '') + esc(t.l) + '</button>';
@@ -1050,7 +1054,10 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     d.innerHTML =
       '<summary><span class="who">' + badge(l) + '<span><b>' + esc(l.name) + '</b><small>' + esc(l.meta) + '</small>' + flag + '</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></span></span>' +
       '<span class="strip" aria-hidden="true"><i class="bar" style="left:' + ((first - 1) * 20 + 10) + '%;right:10%"></i><span class="grid5">' + cells + '</span></span></summary>' +
-      '<div class="case"><div><p class="q"><small>La question</small>' + esc(l.q) + '</p><ol class="route">' + route + '</ol>' + extra + '</div>' + panel + '</div>';
+      '<div class="case"><div><p class="q"><small>La question</small>' + esc(l.q) + '</p><p class="resline"><b>Résultat</b>' + esc(l.end) + '</p>' +
+      (l.link ? '<p><a class="link" href="' + l.link.href + '" target="_blank" rel="noopener">' + esc(l.link.label) + ' ↗</a></p>' : '') +
+      '<details class="more-d"><summary>Voir le détail : étapes et outils</summary><ol class="route">' + route + '</ol>' + extra + '</details></div>' + panel + '</div>';
+    if (l.id === 'ia') { var sep = document.createElement('p'); sep.className = 'sep'; sep.textContent = 'Autres lignes'; map.appendChild(sep); }
     map.appendChild(d);
   });
   inits.forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
@@ -1076,7 +1083,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
       var li = document.createElement('li');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'skillrow'; b.id = 'hub-' + i; b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = '<b>' + esc(h.n) + '</b><small>' + esc(h.d) + '</small><span class="stops">' + h.l.map(function (id) { return badge(byId[id]); }).join('') + '</span>';
+      b.innerHTML = '<b>' + esc(h.n) + '</b><span class="stops">' + h.l.map(function (id) { return badge(byId[id]); }).join('') + '</span>';
       b.addEventListener('click', function () { highlight(active === i ? -1 : i, true); });
       li.appendChild(b); ul.appendChild(li);
     });
