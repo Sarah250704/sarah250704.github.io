@@ -215,7 +215,7 @@ section { padding-block: clamp(44px, 7vw, 80px); border-top: 1px solid var(--rul
 .who .bdg { height: 34px; min-width: 50px; font-size: .9rem; flex: none; }
 .who > span:not(.bdg):not(.chev) { min-width: 0; flex: 1; }
 .who b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who small { line-height: 1.35; }
 .who .kind { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font: 700 .64rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .who .kind::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
 .who small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.35; }
@@ -263,6 +263,13 @@ section { padding-block: clamp(44px, 7vw, 80px); border-top: 1px solid var(--rul
 .more-d > summary::before { content: '+'; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: #fff; font-size: .9rem; line-height: 1; }
 .more-d[open] > summary::before { content: '−'; }
 .more-d .route { margin-top: 10px; }
+.acad { margin-top: 22px; }
+.acad ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.acad li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 20px; padding: 12px 18px; }
+.acad li + li { border-top: 1px solid var(--rule); }
+@media (min-width: 760px) { .acad li { grid-template-columns: 300px minmax(0, 1fr); } }
+.acad li b { font-family: var(--f-display); font-weight: 600; font-size: .95rem; }
+.acad li span { color: var(--muted); font-size: .9rem; min-width: 0; }
 .sep { margin: 18px 8px 0; padding-top: 14px; border-top: 2px solid var(--ink); font: 700 .74rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
 /* Panneau média */
@@ -475,7 +482,7 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
           <div class="role">Business Analyst Data</div>
         </div>
         <div>
-          <p class="pitch">Business Analyst en alternance chez Crédit Agricole Assurances et élève ingénieure à l'ISEP. Je traduis les besoins métier en solutions data.</p>
+          <p class="pitch">Business Analyst Data en alternance chez Crédit Agricole Assurances et élève ingénieure à l'ISEP. Je fais le lien entre les métiers, les données et les équipes techniques, du cadrage du besoin à la recette. Intéressée notamment par les projets data en santé.</p>
           <div class="pills">
             <button type="button" class="board-btn" id="board-hero" data-board><svg viewBox="0 0 70 30" aria-hidden="true"><rect x="2" y="3" width="66" height="22" rx="8" fill="#fff"/><rect x="8" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="29" y="8" width="12" height="8" rx="2" fill="#B8355A"/><rect x="50" y="8" width="12" height="8" rx="2" fill="#B8355A"/><circle cx="16" cy="27" r="3" fill="#fff"/><circle cx="54" cy="27" r="3" fill="#fff"/></svg>Monter dans le train</button>
             <a class="pill ghost" href="assets/CV_Sarah_Kheroua.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a>
@@ -520,6 +527,14 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
             <span><b>1</b><em class="lg">Comprendre</em><em class="sm">Compr.</em></span><span><b>2</b><em class="lg">Concevoir</em><em class="sm">Conc.</em></span><span><b>3</b><em class="lg">Tester</em><em class="sm">Test</em></span><span><b>4</b><em class="lg">Restituer</em><em class="sm">Rest.</em></span><span><b>●</b><em class="lg">Résultat</em><em class="sm">Rés.</em></span>
           </div>
         </div>
+      </div>
+      <div class="acad">
+        <p class="sep" style="margin-left:0">Autres réalisations académiques</p>
+        <ul>
+          <li><b>Prédiction de la consommation énergétique de Tétouan</b><span>Analyse exploratoire, nettoyage et visualisation des données, régression linéaire · Python, Pandas, Jupyter · nov. – déc. 2024</span></li>
+          <li><b>TIPE : prothèse de course à lame souple</b><span>Stockage et restitution d'énergie, modélisation mécanique, mesures des chocs au sol avec Arduino et accéléromètre · prépa TSI</span></li>
+          <li><b>Capteur cardiaque analogique</b><span>Réalisation et soudure du circuit, filtrage et amplification du signal, calcul du BPM sur carte Tiva C · langage C</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -871,19 +886,19 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
 
   /* =================== LIGNES =================== */
   var LINES = [
-    { id: 'kpi', code: 'KPI', name: 'Parcours clients digitaux', meta: 'Alternance · Crédit Agricole Assurances', res: '10 parcours', open: true, flag: 'Démo',
-      q: 'À quel moment les clients abandonnent-ils un parcours en ligne ?',
+    { id: 'kpi', code: 'KPI', name: 'Projet KPI Digit', meta: 'Alternance · Crédit Agricole Assurances', res: '10 parcours', open: true, flag: 'Démo',
+      q: 'Comment fiabiliser les données qui alimentent les indicateurs des parcours digitaux ?',
       s: {
-        1: 'Ateliers avec les métiers et les référents Analytics pour définir les événements et les indicateurs à suivre.',
-        2: 'Schémas AVRO et mappings (Kafka, PostgreSQL, Denodo), avec des libellés compréhensibles par les métiers.',
-        3: 'Cahiers de recette scénario par scénario en intégration, contrôle des messages dans AKHQ, préparation des mises en production.',
-        4: 'Vues Denodo qui croisent les données digitales (PostgreSQL) et de gestion (Oracle) pour les tableaux de bord Power BI.'
+        1: 'Points de cadrage, recueil et analyse des besoins métier, vérification de la faisabilité, participation au chiffrage et à la validation des demandes, avec les PO, les développeurs et les autres BA.',
+        2: 'Rédaction des spécifications fonctionnelles et techniques, des schémas AVRO et des mappings de données (règles de filtrage et de transformation).',
+        3: 'Suivi des développements avec les développeurs Data, puis recette : scénarios, jeux de données, tests internes et en préproduction, analyse des messages dans AKHQ, cahiers et PV de recette avant mise en production. Anomalies analysées : règle métier mal appliquée, événements manquants, règle de mapping ambiguë, problème de transmission identifié chez le producteur.',
+        4: 'Vérification et modification de plusieurs vues Denodo qui alimentent des tableaux de bord Power BI ; travaux d\u2019obsolescence lors d\u2019une montée de version.'
       },
       end: "10 parcours de données du projet KPI Digit traités de bout en bout, chacun mené comme un projet à part entière, du cadrage à la mise en production. Roadmap 2026 construite avec le PO, glossaire et schéma de flux pour l'équipe.",
-      tags: ['Scrum', 'Kafka', 'PostgreSQL', 'Oracle', 'Denodo', 'Power BI', 'Jira'],
+      tags: ['Agile / Scrum', 'Spécifications', 'Mappings', 'AVRO', 'SQL', 'Denodo', 'AKHQ', 'Recette'],
       tabs: [
         { l: 'Du KPI à la recette', live: true, html: kpiHTML, init: kpiInit },
-        { l: 'Trajet de la donnée', html: function () { return flow([['Métiers & Analytics', 'Ateliers : quels événements, quels KPI ?'], ['Spécifications', 'Schémas AVRO, mappings, libellés métier'], ['Kafka', 'Les événements circulent, contrôlés dans AKHQ', 1], ['PostgreSQL + Oracle', 'Données digitales et données de gestion'], ['Denodo', 'Vues qui croisent les deux sources', 1], ['Power BI', 'Tableaux de bord pour les équipes']], 'Schéma simplifié. Les données et tableaux de bord internes restent confidentiels.'); } }
+        { l: 'Trajet de la donnée', html: function () { return flow([['Métiers & Analytics', 'Ateliers : quels événements, quels KPI ?'], ['Spécifications', 'Schémas AVRO, mappings, libellés métier'], ['Kafka', 'Les événements circulent, contrôlés dans AKHQ', 1], ['PostgreSQL + Oracle', 'Données digitales et données de gestion'], ['Denodo', 'Vues vérifiées et mises à jour', 1], ['Power BI', 'Tableaux de bord pour les équipes']], 'Schéma simplifié. Les données et tableaux de bord internes restent confidentiels.'); } }
       ] },
 
     { id: 'ia', code: 'IA', name: 'Détection de textes IA', meta: 'Machine learning · Python', res: '35 approches', open: true, flag: 'Démo',
@@ -905,27 +920,28 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     { id: 'orb', code: 'ORB', name: 'ORBIS', meta: 'Big data · ISEP · en binôme', res: '51 routes', flag: 'Simulateur',
       q: 'Comment les variations du prix du kérosène impactent-elles la rentabilité des routes long-courriers ?',
       s: {
-        2: "J'ai construit l'ingestion des données : vols en temps réel (API OpenSky en OAuth2) et prix du kérosène (API EIA), puis leur transformation avec Spark dans un data lake en 3 couches.",
-        3: "Corrections en conditions réelles : un double comptage qui affichait 47 000 vols au lieu d'environ 9 000, et un décalage de noms de champs dans Elasticsearch.",
-        4: "Indexation des résultats dans Elasticsearch, qui alimente les tableaux de bord Kibana et ORBIS conçus par mon binôme."
+        2: "Récupération et filtrage des données (vols en temps réel via l'API OpenSky en OAuth2, prix du kérosène via l'API EIA), création des tables et participation au pipeline Spark (data lake en 3 couches).",
+        3: "Corrections en binôme en conditions réelles : un double comptage qui affichait 47 000 vols au lieu d'environ 9 000, et un décalage de noms de champs dans Elasticsearch.",
+        4: "Création des tableaux de bord, participation au site de visualisation ORBIS et réalisation de la vidéo de présentation du projet."
       },
       end: 'Run du 18 mai 2026 : 9 745 vols suivis, 51 routes analysées. Toutes restent rentables, même avec un kérosène 20 % plus cher.',
-      tags: ['Spark', 'PySpark', 'Parquet', 'Airflow', 'Elasticsearch', 'Docker', 'OAuth2'],
+      tags: ['Spark', 'PySpark', 'Parquet', 'Airflow', 'Elasticsearch', 'Kibana', 'Docker', 'OAuth2'],
       note: 'Projet en binôme avec Bilal Bakrim.',
       tabs: [
         { l: 'Simulateur', live: true, html: orbisHTML, init: orbisInit },
         { l: 'Dashboard ORBIS', html: function () { return fig('assets/orbis-dashboard.jpg', 'Dashboard ORBIS : vols en temps réel sur le globe et rentabilité du réseau au prix du jour.'); } },
+        { l: 'Kibana', html: function () { return fig('assets/orbis-kibana.jpg', 'Tableau de bord Kibana : prix du kérosène, avions en vol, routes suivies et classement des marges.'); } },
         { l: 'Architecture', html: function () { return fig('assets/orbis-architecture.jpg', 'Architecture du pipeline : sources, couches raw / formatted / usage, indexation.'); } }
       ] },
 
     { id: 'aud', code: 'AUD', name: "Agent IA d'audit", meta: 'Hackathon · Crédit Agricole · 2026', res: 'Audit → Jira', flag: 'Simulation',
       q: "Comment éviter qu'un audit reste un document que personne ne transforme en actions ?",
       s: {
-        2: "En équipe et en temps limité : un agent qui combine plusieurs IA, dont l'IA interne de l'entreprise.",
-        4: "L'agent crée les tickets dans Jira, décrit les tâches et les attribue aux bonnes personnes. Résultat présenté devant le jury."
+        2: "En équipe et en temps limité. Mon rôle : rédaction des prompts des différents agents, intégrés ensuite dans VS Code.",
+        4: "L'agent réalise l'audit et crée automatiquement des tickets Jira via un connecteur (MCP). Résultat présenté devant le jury."
       },
       end: 'Un audit qui se transforme directement en tâches assignées.',
-      tags: ['Java', 'MCP', 'IA interne', 'Git', 'Jira'],
+      tags: ['MCP', 'Java', 'Git', 'Jira', 'VS Code', 'Prompts'],
       tabs: [
         { l: 'Simulation', live: true, html: audHTML, init: audInit },
         { l: 'Fonctionnement', html: function () { return flow([['Audit', 'Le document de départ'], ['Agent IA', "Plusieurs modèles, dont l'IA interne", 1], ['Tâches', 'Rédigées et décrites automatiquement'], ['Jira', 'Un ticket par action, attribué à la bonne personne']]); } }
@@ -934,12 +950,12 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
     { id: 'ori', code: 'ORI', name: "Orient'IA", meta: "Création d'entreprise · ISEP", res: 'Business plan', flag: 'Captures', note: 'Projet en équipe.',
       q: 'Comment aider un lycéen à choisir son orientation ?',
       s: {
-        1: 'Entretiens avec des lycéens et des étudiants pour définir le besoin et le périmètre fonctionnel.',
-        2: "Maquette du parcours complet : profil en 6 étapes, pistes de métiers proposées par IA, carte des écoles, échanges avec des étudiants.",
-        4: 'Business plan : étude de marché, cible et persona, concurrence, SWOT, prévisionnel financier.'
+        1: 'Recueil des besoins : échanges avec des étudiants pour comprendre leurs attentes et leurs questions.',
+        2: "Maquette Figma du parcours (profil, pistes de métiers, carte des écoles), puis participation au développement front-end du site.",
+        4: 'Contribution au business plan et à l\u2019étude de faisabilité.'
       },
       end: 'Une plateforme cadrée, du besoin utilisateur au modèle économique.',
-      tags: ['Entretiens utilisateurs', 'Persona', 'Maquette', 'SWOT', 'Prévisionnel'],
+      tags: ['Recueil du besoin', 'Figma', 'Front-end', 'Business plan', 'Faisabilité'],
       tabs: [
         { l: 'Appli · Accueil', html: function () { return fig('assets/orientia-app-accueil.jpg', "L'application lancée à partir de son code, avec un compte de démonstration : page d'accueil."); } },
         { l: 'Appli · Pistes', html: function () { return fig('assets/orientia-app-pistes.jpg', 'Les pistes de métiers proposées à partir du profil.'); } },
@@ -995,20 +1011,20 @@ body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important
   var CATS = [
     { t: 'Business analysis', items: [
       { n: 'Recueil du besoin', d: 'Ateliers métiers, entretiens, cahier des charges', l: ['kpi', 'ori', 'srv'] },
-      { n: 'Spécifications', d: 'Schémas AVRO, mappings, user stories, maquettes', l: ['kpi', 'ori', 'srv'] },
+      { n: 'Spécifications', d: 'Fonctionnelles et techniques, schémas AVRO, mappings', l: ['kpi', 'ori', 'srv'] },
       { n: 'Recette & tests', d: 'Cahiers de recette, validation des résultats', l: ['kpi', 'ia', 'orb'] },
-      { n: 'Agile & Jira', d: 'Scrum, sprints, roadmap avec le PO', l: ['kpi', 'aud'] },
+      { n: 'Agile & Scrum', d: 'Sprints, roadmap avec le PO, Jira', l: ['kpi', 'aud'] },
       { n: 'UX & maquettage', d: 'Figma, parcours utilisateur', l: ['ori', 'srv'] }
     ] },
     { t: 'Data', items: [
-      { n: 'Tableaux de bord', d: 'Power BI (certifiée), DAX, Power Query', l: ['kpi', 'ia'] },
+      { n: 'Tableaux de bord', d: 'Power BI (certification), Kibana', l: ['orb'] },
       { n: 'SQL & bases de données', d: 'PostgreSQL, Oracle, MySQL, SQLite, Denodo', l: ['kpi', 'edt', 'srv', 'mng'] },
       { n: 'Big data & flux', d: 'Kafka, Spark, Airflow, Elasticsearch, Docker', l: ['kpi', 'orb'] },
       { n: 'Python', d: 'Pandas, PySpark, scikit-learn', l: ['ia', 'orb', 'mng'] }
     ] },
     { t: 'IA, dev & business', items: [
       { n: 'IA & machine learning', d: 'Modèles, NLP, agents IA', l: ['ia', 'aud'] },
-      { n: 'Développement', d: 'Java, JavaScript, HTML / CSS, PHP', l: ['edt', 'srv', 'mng', 'aud'] },
+      { n: 'Développement', d: 'Java, JavaScript, HTML / CSS, PHP', l: ['edt', 'srv', 'mng', 'ori'] },
       { n: 'Électronique & IoT', d: 'Tiva C, capteurs, moteur, langage C', l: ['mng'] },
       { n: 'Business plan', d: 'Marché, SWOT, prévisionnel', l: ['ori'] }
     ] }
